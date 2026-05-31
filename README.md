@@ -1,7 +1,8 @@
 # Alibaba_poem_contest
-contest
+CCL 2026 poetry evaluation contest workspace.
 
-## Versions
+## Current Project
 
-- `ccl2026-poetry-eval`: original contest scaffold.
-- `ccl2026-poetry-eval-jingai-v2`: Jingai enhanced version with submission runner, official data/schema helpers, and bad case tooling.
+- `ccl2026-poetry-eval`: current working version.
+- Main entry: `ccl2026-poetry-eval/run_submission.py`.
+- Official-format pipeline: `ccl2026-poetry-eval/src/official_pipeline.py`.
