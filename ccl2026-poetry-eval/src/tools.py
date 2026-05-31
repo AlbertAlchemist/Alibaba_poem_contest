@@ -258,7 +258,7 @@ def extract_options(sample: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def _coerce_json_payload(raw: Any) -> Any:
-    if isinstance(raw, dict | list):
+    if isinstance(raw, (dict, list)):
         return raw
 
     text = str(raw).strip()

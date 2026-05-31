@@ -4,7 +4,7 @@ Project scaffold for a CCL 2026 poetry evaluation workflow.
 
 `src/pipeline.py` is the main controller. It dispatches each sample to the
 right task track, calls the Agent matrix, invokes the core Tools functions, and
-writes `data/submission.json`. `evaluate.py` is only a local evaluation script.
+writes official-format submissions through `run_submission.py`.
 
 ## Layout
 
@@ -22,7 +22,10 @@ ccl2026-poetry-eval/
     tools.py       # core control functions
     prompts.py     # 1-1 to 2-2 task prompts and stage prompts
     pipeline.py    # main controller
-  evaluate.py      # local evaluator, not the controller
+    official_data.py    # official data IO and output adapters
+    official_schema.py  # official submission format validator
+    bad_cases.py        # JSONL bad-case recorder
+  run_submission.py     # official submission CLI
   requirements.txt
 ```
 
@@ -30,7 +33,8 @@ ccl2026-poetry-eval/
 
 - Student A: `src/config.py`, `src/llm_client.py`, `src/agents.py`, `src/tools.py`
 - Student B: `src/prompts.py`
-- Student C: `data/`, `src/pipeline.py`, `evaluate.py`
+- Student C: `data/`, `src/pipeline.py`, `src/official_data.py`,
+  `src/official_schema.py`, `src/bad_cases.py`, `run_submission.py`
 
 ## Required workflow
 
@@ -60,13 +64,13 @@ Task tracks:
 Run the pipeline in dry-run mode:
 
 ```bash
-python -m src.pipeline --input data/test.json --output data/submission.json --dry-run
+python run_submission.py --limit 1 --dry-run
 ```
 
-Run local exact-match evaluation:
+Run with a local Ollama/OpenAI-compatible environment file:
 
 ```bash
-python evaluate.py --gold data/train.json --pred data/submission.json
+python run_submission.py --env-file ../../deploy/env_qwen35_9b.ps1 --limit 1
 ```
 
 For real LLM calls, set these environment variables before running:
@@ -77,6 +81,5 @@ set OPENAI_BASE_URL=https://api.openai.com/v1
 set OPENAI_MODEL=gpt-4.1-mini
 ```
 
-Expected data files are JSON arrays. Each test item should include an `id`
-field when possible. Evaluation looks for gold labels in `label`, `answer`,
-`gold`, or `target`, and predictions in `prediction`, `answer`, or `output`.
+Official submission format is checked by `src/official_schema.py`. Bad cases
+and quality warnings are written as JSONL by `src/bad_cases.py`.
